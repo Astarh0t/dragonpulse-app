@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DragonPulse by ASTARHOT, fond d'écran animé et infos PC pour Windows 10 et 11</title>
+<meta name="description" content="Fond d'écran animé ultra-léger pour Windows : processeur, carte graphique, mémoire et températures en direct, multi-écran, contours pour Stardock Fences et PecoFence. Live wallpaper with PC stats.">
+<meta name="author" content="ASTARHOT">
+<link rel="icon" href="images/favicon.png">
+<meta property="og:title" content="DragonPulse by ASTARHOT">
+<meta property="og:description" content="Le fond d'écran vivant que votre PC ne sent pas.">
+<meta property="og:url" content="https://astarh0t.github.io/dragonpulse-app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://astarh0t.github.io/dragonpulse-app/images/partage.jpg">
+<style>
+  :root {
+    --nuit: #03090c; --abysse: #061419; --ardoise: #0c2027; --trait: rgba(185,203,208,.16);
+    --eclair: #3FE0E8; --glace: #9ff4f8; --argent: #B9CBD0; --ecume: #ECF6F7; --braise: #ff6a5e;
+    --titre: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+    --corps: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --bord: clamp(1.25rem, 5vw, 5.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body { margin: 0; background: var(--nuit); color: var(--ecume); font: 400 1.0625rem/1.55 var(--corps); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  a { color: var(--eclair); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--eclair); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+  h3 { font-size: 1.35rem; }
+  .chapeau { color: var(--argent); font-size: 1.15rem; max-width: 38rem; margin-top: 1rem; text-wrap: pretty; }
+  section { padding: clamp(2.8rem, 4.6vw, 4.8rem) var(--bord); }
+
+  .telecharger { display: inline-flex; align-items: center; gap: .75rem; padding: 1.05rem 1.7rem; border-radius: 999px; background: var(--eclair); color: #032328; font: 600 1.15rem/1 var(--titre); text-decoration: none; transition: box-shadow .25s, background .25s; }
+  .telecharger:hover { background: var(--glace); box-shadow: 0 0 50px rgba(63,224,232,.45); }
+  .telecharger svg { width: 1.25rem; }
+  .voir { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.4rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(236,246,247,.4); color: var(--ecume); font: 600 1.1rem/1 var(--titre); text-decoration: none; backdrop-filter: blur(8px); }
+  .voir:hover { box-shadow: inset 0 0 0 1.5px var(--eclair); }
+  .voir svg { width: .95rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+
+  /* accueil */
+  .accueil { position: relative; min-height: min(100svh, 62.5vw); padding: 0; display: grid; grid-template-rows: auto 1fr; isolation: isolate; overflow: clip; }
+  .accueil > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; z-index: -2; }
+  .accueil::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.5) 26%, transparent 44%), linear-gradient(0deg, var(--nuit), transparent 16%); }
+  .barre { display: flex; align-items: center; gap: .7rem; padding: 1.4rem var(--bord); font-family: var(--titre); font-size: 1.05rem; }
+  .barre img { width: 2.2rem; }
+  .barre span { color: var(--argent); }
+  .accroche { align-self: center; padding: 1rem var(--bord) 4rem; max-width: 46rem; }
+  .accroche h1 { font-size: clamp(3.4rem, 5.3vw, 6.4rem); letter-spacing: -.025em; }
+  .accroche p { font-size: clamp(1.2rem, 1.7vw, 1.7rem); line-height: 1.35; margin-top: 1.1rem; max-width: 26rem; color: #dbe7ea; }
+  .accroche .precision { font-size: .98rem; color: var(--argent); margin-top: 1.1rem; max-width: none; }
+
+  /* film */
+  .film { padding-top: 1.5rem; }
+  .film .dalle { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait), 0 60px 140px -40px rgba(63,224,232,.28); background: #000; aspect-ratio: 16 / 9; max-width: 112rem; margin: 0 auto; }
+  .film video { width: 100%; height: 100%; }
+
+  /* essai interactif */
+  .entete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+  .entete h2 { flex: 1 1 auto; } .entete .chapeau { flex: 0 1 30rem; margin: 0; font-size: 1.08rem; }
+  .essai { max-width: max(56rem, calc((100svh - 15rem) * 1.6 + 18.2rem)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.2rem; margin-top: 1.8rem; align-items: stretch; }
+  .bureau { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--trait), 0 40px 120px -40px rgba(63,224,232,.35); container-type: inline-size; user-select: none; }
+  .bureau video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fen { position: absolute; touch-action: none; cursor: grab; transition: left .5s cubic-bezier(.2,.8,.2,1), top .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .fen.tenue { cursor: grabbing; transition: none; z-index: 5; }
+  .fen[hidden] { display: none; }
+  .fen img { width: 100%; pointer-events: none; }
+  .fen::before { content: ""; position: absolute; inset: 1.6%; border-radius: 8px; box-shadow: 0 0 0 0 transparent; transition: box-shadow .2s; }
+  .fen:hover::before, .fen.tenue::before { box-shadow: 0 0 0 2px var(--eclair), 0 0 40px rgba(63,224,232,.35); }
+  .fen i { position: absolute; width: 1.5rem; height: 1.5rem; right: 0; bottom: 0; cursor: nwse-resize; opacity: 0; transition: opacity .2s; }
+  .fen i::after { content: ""; position: absolute; right: 5px; bottom: 5px; width: 12px; height: 12px; background: var(--eclair); border-radius: 3px; }
+  .fen:hover i, .fen.tenue i { opacity: 1; }
+  .repere { position: absolute; background: var(--eclair); box-shadow: 0 0 12px var(--eclair); pointer-events: none; z-index: 6; }
+  .volet { background: #0b0c10; border-radius: 14px; box-shadow: 0 0 0 1px var(--trait); padding: 1.1rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .volet h3 { font: 600 .95rem/1 var(--corps); color: var(--argent); letter-spacing: 0; margin-bottom: .6rem; }
+  .choix { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .choix button { position: relative; padding: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: 0 0 0 1px var(--trait); }
+  .choix button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--eclair); }
+  .choix img { width: 100%; height: 100%; object-fit: cover; }
+  .ranger { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .ranger button { padding: .6rem .2rem; border-radius: 8px; background: #15181f; font-size: .88rem; box-shadow: inset 0 0 0 1px var(--trait); }
+  .ranger button:hover { box-shadow: inset 0 0 0 1px var(--eclair); }
+  .bascules { display: grid; }
+  .bascules button { display: flex; align-items: center; justify-content: space-between; padding: .34rem 0; font-size: .98rem; text-align: left; }
+  .bascules button::after { content: ""; width: 2.3rem; height: 1.25rem; border-radius: 1rem; background: radial-gradient(circle at .63rem 50%, #97a6aa .36rem, transparent .4rem) #262a34; }
+  .bascules button[aria-pressed=true]::after { background: radial-gradient(circle at 1.67rem 50%, #04262a .36rem, transparent .4rem) var(--eclair); }
+  .note { color: #8fa6ac; font-size: .95rem; margin-top: 1rem; max-width: 60rem; }
+
+  /* deux écrans, chacun réglé à part */
+  .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(1.5rem, 3.5vw, 4rem); align-items: end; max-width: 100rem; margin: 2.2rem auto 0; }
+  .poste { display: contents; }
+  .poste .appareil { grid-row: 1; } .poste .regle { grid-row: 2; align-self: start; padding-top: 1.6rem; }
+  .dalle2 { position: relative; overflow: hidden; background: #000; border: clamp(5px, .55vw, 9px) solid #14181c; border-radius: 14px; box-shadow: 0 0 0 1px rgba(185,203,208,.28), 0 40px 110px -30px var(--halo); transition: box-shadow .6s; container-type: inline-size; }
+  .dalle2 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+  .dalle2 .p { position: absolute; transition: left .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1), opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .dalle2 .p.non { opacity: 0; transform: scale(.9); }
+  .dalle2.repos video, .dalle2.repos .p { opacity: 0; }
+  .dalle2::before { content: "Votre fond d’écran habituel"; position: absolute; inset: 0; display: grid; place-content: center; font-size: clamp(.95rem, 1.2vw, 1.2rem); color: #c4d0d6; background: radial-gradient(120% 90% at 30% 110%, #4a5d6b, transparent 60%), linear-gradient(160deg, #1d2830, #33434e); }
+  .portable::after { content: ""; display: block; height: clamp(9px, 1.1vw, 18px); margin: 0 -5.5%; border-radius: 3px 3px 14px 14px; background: linear-gradient(180deg, #59646a, #20272b 40%, #14191c); }
+  .portable .dalle2 { border-radius: 14px 14px 0 0; }
+  .externe::after { content: ""; display: block; width: 30%; height: clamp(26px, 4.4vw, 74px); margin: 0 auto; background: linear-gradient(90deg, #171c20, #3a444a 50%, #171c20); clip-path: polygon(38% 0, 62% 0, 64% 84%, 100% 90%, 100% 100%, 0 100%, 0 90%, 36% 84%); }
+  .regle > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .regle h3 { font-size: 1.3rem; } .regle h3 small { font: 400 .98rem/1 var(--corps); color: var(--argent); margin-left: .5rem; letter-spacing: 0; }
+  .marche { display: inline-flex; align-items: center; gap: .6rem; font-size: .95rem; color: var(--argent); padding: .3rem 0; }
+  .marche::after { content: ""; width: 2.3rem; height: 1.25rem; border-radius: 1rem; background: radial-gradient(circle at .63rem 50%, #97a6aa .36rem, transparent .4rem) #262a34; }
+  .marche[aria-pressed=true]::after { background: radial-gradient(circle at 1.67rem 50%, #04262a .36rem, transparent .4rem) var(--eclair); }
+  .regle .choix { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: .9rem 0; max-width: 34rem; }
+  .puces { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .puces button { padding: .5rem .85rem; border-radius: 999px; font-size: .93rem; color: var(--argent); box-shadow: inset 0 0 0 1px var(--trait); }
+  .puces button:hover { box-shadow: inset 0 0 0 1px var(--eclair); }
+  .puces button[aria-pressed=true] { background: rgba(63,224,232,.16); color: var(--ecume); box-shadow: inset 0 0 0 1px var(--eclair); }
+  .regle.eteint .choix, .regle.eteint .puces { opacity: .35; }
+
+  /* pleine largeur : une image, un texte posé dessus */
+  .pleine { position: relative; padding: 0; isolation: isolate; overflow: clip; }
+  .pleine video { width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; }
+  .pleine .texte { position: absolute; left: 0; right: 0; bottom: 0; padding: 9rem var(--bord) clamp(2rem, 4vw, 4rem); background: linear-gradient(0deg, rgba(2,7,10,.96) 12%, rgba(2,7,10,.72) 48%, transparent); display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; }
+  .pleine .chapeau { margin: 0; flex: 0 1 34rem; }
+
+  /* comparatif */
+  .compare { padding: 0; position: relative; background: radial-gradient(60rem 40rem at 75% 20%, #1c0b10, transparent 70%); }
+  .onde { position: relative; height: clamp(30rem, 48vw, 50rem); }
+  .onde canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .onde .grand { position: absolute; left: var(--bord); top: 34%; display: flex; align-items: baseline; gap: clamp(.8rem, 2vw, 2.2rem); }
+  .onde .grand strong { font: 300 clamp(6.5rem, 19vw, 19rem)/.9 var(--titre); letter-spacing: -.05em; text-shadow: 0 10px 60px rgba(40,0,6,.7); font-variant-numeric: tabular-nums; }
+  .onde .grand h2 { font-weight: 400; font-size: clamp(1.7rem, 5vw, 5rem); }
+  .onde .lui, .onde .nous { position: absolute; font-size: clamp(1rem, 1.6vw, 1.5rem); }
+  .onde .lui { right: var(--bord); top: 5%; color: #ffd0ca; } .onde .nous { left: var(--bord); bottom: 3.5%; color: var(--glace); }
+  .anneaux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 84rem; margin: 0 auto; padding: 2.5rem var(--bord) 1.5rem; }
+  .anneau { text-align: center; }
+  .anneau .rond { position: relative; max-width: 22rem; margin: 0 auto; }
+  .anneau svg { width: 100%; display: block; overflow: visible; }
+  .anneau .dedans { position: absolute; inset: 0; display: grid; place-content: center; font-family: var(--titre); }
+  .anneau strong { font-weight: 300; font-size: clamp(3.4rem, 8vw, 7.4rem); line-height: 1; letter-spacing: -.035em; background: linear-gradient(180deg, #fff 25%, #8fe9ee 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .anneau .dedans span { font-size: clamp(1rem, 1.5vw, 1.45rem); line-height: 1.2; }
+  .anneau p { margin-top: 1rem; color: var(--argent); font-size: 1.1rem; }
+  .anneau p b { font-weight: 400; color: var(--glace); } .anneau p i { font-style: normal; color: #ff9c92; }
+  .methode { max-width: 62rem; margin: 0 auto; padding: 0 var(--bord) 4rem; }
+  .anneau circle { transition: stroke-dasharray 1.4s cubic-bezier(.65,0,.35,1); }
+
+  /* créer */
+  .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2.4rem; }
+  .avantapres { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait); }
+  .avantapres img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .avantapres img + img { clip-path: inset(0 0 0 var(--c, 50%)); }
+  .avantapres::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--c, 50%); width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 24px 4px var(--eclair); pointer-events: none; }
+  .avantapres input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 2; }
+  .discussion { border-radius: 14px; background: #0b0c10; box-shadow: 0 0 0 1px var(--trait); aspect-ratio: 16 / 10; padding: clamp(1rem, 2.2vw, 2.2rem); display: flex; flex-direction: column; justify-content: center; gap: 1rem; font-size: clamp(.9rem, 1.15vw, 1.12rem); }
+  .discussion p { padding: .8rem 1.1rem; border-radius: 14px; max-width: 85%; background: #171b23; }
+  .discussion .moi { align-self: end; background: #0f3c42; }
+  .deux h3 { margin-top: 1.3rem; font-size: 1.7rem; }
+  .deux h3 + p { color: var(--argent); margin-top: .5rem; max-width: 36rem; }
+
+  /* galerie */
+  .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: 2.2rem; grid-auto-flow: dense; }
+  .galerie button { position: relative; padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; display: block; }
+  .galerie .g { grid-column: span 2; grid-row: span 2; }
+  .galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .galerie button:hover img { transform: scale(1.035); }
+  .galerie span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem .9rem .7rem; text-align: left; font: 600 1.05rem/1.1 var(--titre); background: linear-gradient(0deg, rgba(0,0,0,.82), transparent); }
+  .galerie .g span { font-size: 1.6rem; padding: 4rem 1.3rem 1.1rem; }
+  dialog { padding: 0; border: 0; background: none; max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: rgba(0,0,0,.9); }
+  dialog img { max-width: 96vw; max-height: 92vh; border-radius: 10px; }
+  dialog button { position: fixed; top: 1rem; right: 1rem; width: 3rem; height: 3rem; border-radius: 50%; background: rgba(20,30,34,.9); font-size: 1.5rem; line-height: 1; }
+
+  /* tout ce qu'il fait */
+  .tout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .tout img { border-radius: 14px; box-shadow: 0 0 0 1px var(--trait), 0 40px 100px -30px #000; }
+  .liste { list-style: none; margin: 1.8rem 0 0; padding: 0; columns: 2; column-gap: 2.4rem; }
+  .liste li { break-inside: avoid; padding: .62rem 0; border-top: 1px solid var(--trait); color: var(--argent); font-size: 1rem; line-height: 1.4; }
+  .liste b { display: block; color: var(--ecume); font-weight: 600; }
+
+  .bas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+  .etapes { list-style: none; counter-reset: e; margin: 1.6rem 0 0; padding: 0; }
+  .etapes li { counter-increment: e; display: grid; grid-template-columns: 3.2rem 1fr; padding: .9rem 0; border-top: 1px solid var(--trait); color: var(--argent); }
+  .etapes li::before { content: counter(e); font: 300 2.4rem/1 var(--titre); color: var(--eclair); }
+  .etapes b { display: block; color: var(--ecume); font: 600 1.25rem/1.3 var(--titre); }
+  details { border-top: 1px solid var(--trait); }
+  .questions { margin-top: 1.6rem; }
+  summary { cursor: pointer; padding: .9rem 0; font: 600 1.15rem/1.3 var(--titre); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--eclair); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: 1rem; color: var(--argent); }
+  code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .9em; color: var(--ecume); overflow-wrap: anywhere; }
+
+  .fin { position: relative; text-align: center; padding: clamp(5rem, 10vw, 9rem) var(--bord) 3rem; isolation: isolate; overflow: clip; }
+  .fin > img.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; z-index: -2; opacity: .5; }
+  .fin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--nuit) 10%, rgba(3,9,12,.55) 60%, var(--nuit)); }
+  .fin .logo { width: 6.5rem; margin: 0 auto 1.2rem; border-radius: 20px; }
+  .fin .actions { justify-content: center; }
+  footer { margin-top: 5rem; color: #a5b8bd; font-size: .92rem; }
+
+  @media (max-width: 62rem) {
+    .entete { display: block; } .entete .chapeau { margin-top: .9rem; }
+    .essai, .tout, .bas { grid-template-columns: minmax(0, 1fr); }
+    .volet { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .choix { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 45rem) {
+    .accueil { min-height: 100svh; }
+    .accueil > video { object-position: 47% 50%; height: 78%; }
+    .accueil::after { background: linear-gradient(0deg, var(--nuit) 30%, rgba(3,9,12,.75) 48%, transparent 66%); }
+    .accroche { align-self: end; padding-bottom: 2rem; }
+    .deux { grid-template-columns: minmax(0, 1fr); }
+    .duo { grid-template-columns: minmax(0, 1fr); } .poste { display: block; margin-bottom: 2.6rem; } .portable { padding: 0 5%; }
+    .galerie { grid-template-columns: 1fr 1fr; }
+    .galerie span { font-size: .92rem; } .galerie .g span { font-size: 1.3rem; }
+    .liste { columns: 1; }
+    .anneaux { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } .anneau .rond { max-width: 15rem; } .anneau strong { font-size: 4.6rem; }
+    .anneau .dedans span { font-size: 1.1rem; }
+    .onde { height: 30rem; } .onde .grand { flex-direction: column; gap: .4rem; top: 26%; }
+    .pleine .texte { position: static; padding: 1.5rem var(--bord) 2.5rem; background: none; }
+    .pleine video { aspect-ratio: 4 / 3; }
+    .film .dalle { border-radius: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="accueil">
+  <video autoplay muted loop playsinline poster="videos/accueil.webp" aria-hidden="true"><source src="videos/accueil.mp4" type="video/mp4"></video>
+  <div class="barre"><img src="images/logo.png" alt="">DragonPulse <span>by ASTARHOT</span></div>
+  <div class="accroche">
+    <h1>DragonPulse</h1>
+    <p>Le fond d’écran vivant<br>que votre PC ne sent pas.</p>
+    <div class="actions">
+      <a class="telecharger" href="DragonPulse.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a>
+      <a class="voir" href="#film"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Voir le film</a>
+    </div>
+    <p class="precision">Un seul fichier de 11,8 Mo, rien à installer. Windows 10 et 11.</p>
+  </div>
+</header>
+
+<main>
+  <section class="film" id="film">
+    <div class="dalle"><video id="lefilm" muted playsinline controls preload="metadata" poster="videos/film.webp"><source src="videos/film.mp4" type="video/mp4"></video></div>
+  </section>
+
+  <section id="essai" style="padding-top:1rem">
+    <div class="entete"><h2>Composez votre bureau, là, maintenant</h2><p class="chapeau">Ce sont les vraies fenêtres du logiciel. Glissez-les, tirez un coin, changez de thème : dans DragonPulse, c’est exactement ce geste.</p></div>
+    <div class="essai">
+      <div class="bureau" id="bureau"><video autoplay muted loop playsinline poster="videos/fond-coeur-ia.webp" src="videos/fond-coeur-ia.mp4" aria-hidden="true"></video></div>
+      <div class="volet">
+        <div><h3>Thème</h3><div class="choix" id="choix"></div></div>
+        <div><h3>Ranger les fenêtres</h3><div class="ranger" id="ranger"><button data-r="gauche">À gauche</button><button data-r="deux">2 côtés</button><button data-r="droite">À droite</button></div></div>
+        <div><h3>Fenêtres</h3><div class="bascules" id="bascules"></div></div>
+      </div>
+    </div>
+    <p class="note">Valeurs d’exemple. Sur votre PC, elles viennent de votre processeur, de votre carte graphique, de vos disques et de votre réseau, en direct.</p>
+  </section>
+
+  <section id="ecrans" style="padding-top:1rem">
+    <div class="entete"><h2>À chaque écran son ambiance</h2><p class="chapeau">Un portable et un écran externe, ou trois écrans côte à côte : chacun a son thème et ses fenêtres d’infos. Essayez, les deux se règlent séparément.</p></div>
+    <div class="duo" id="duo"></div>
+    <p class="note">Débranchez un écran, puis rebranchez-le : DragonPulse retrouve son thème et ses fenêtres tout seul.</p>
+  </section>
+
+  <section class="pleine">
+    <video autoplay muted loop playsinline preload="none" poster="videos/fences.webp"><source src="videos/fences.mp4" type="video/mp4"></video>
+    <div class="texte"><h2>Fences ou PecoFence ?<br>Vos cadres s’illuminent.</h2><p class="chapeau">Activez l’option, et DragonPulse entoure vos cadres d’une lumière aux couleurs du thème. Trois styles au choix : néon animé, trait fin ou simple lueur. Il ne touche ni à vos icônes, ni à vos réglages.</p></div>
+  </section>
+
+  <section class="compare" id="leger">
+    <div class="onde">
+      <canvas id="onde" aria-hidden="true"></canvas>
+      <p class="lui"><b>Lively Wallpaper</b>, 90 % d’un cœur</p>
+      <div class="grand"><strong id="fois">180</strong><h2>fois moins<br>de processeur</h2></div>
+      <p class="nous"><b>DragonPulse</b>, 0,5 % d’un cœur</p>
+    </div>
+    <div class="anneaux" id="anneaux"></div>
+    <details class="methode"><summary>Comment nous avons mesuré</summary><p>Même PC (24 cœurs, Windows 11, écran 2560 × 1600), bureau visible, relevés de 30 secondes, les 20 et 21 décembre 2026. DragonPulse affichait le thème Cœur d’IA sans fenêtres d’infos. Lively Wallpaper affichait un fond animé de type page web, qui utilise un navigateur intégré ; un autre type de fond, comme une simple vidéo, donnerait d’autres chiffres. La taille est celle du logiciel seul, sans les fonds livrés avec, des deux côtés : 4,1 Mo contre 634 Mo. Avec ses quatre thèmes, DragonPulse pèse 11,8 Mo ; Lively, avec les siens, 667 Mo. Avec le tableau de bord complet, DragonPulse demande 1,2 % d’un cœur, 6,7 % de la puce graphique et 126 Mo de mémoire : 78 fois moins de processeur.</p></details>
+  </section>
+
+  <section class="pleine">
+    <video autoplay muted loop playsinline preload="none" poster="videos/zones.webp"><source src="videos/zones.mp4" type="video/mp4"></video>
+    <div class="texte"><h2>Son secret : seul ce qui bouge<br>est redessiné</h2><p class="chapeau">Ici, 35 % de l’écran. Le reste se repose. Et dès qu’une fenêtre ou un jeu couvre le bureau, que l’écran se verrouille ou que le PC passe sur batterie, tout s’arrête : 0 %.</p><p class="chapeau">DragonPulse est écrit en Rust et parle directement à la carte graphique, sans navigateur caché derrière.</p></div>
+  </section>
+
+  <section id="creer">
+    <h2>Votre image devient un fond vivant</h2>
+    <div class="deux">
+      <div>
+        <div class="avantapres" id="avantapres"><img src="images/cerisiers-brut.webp" alt="L’image de départ : un temple sous des cerisiers en fleurs." loading="lazy"><img src="images/nuit-cerisiers.webp" alt="Le même décor devenu un thème DragonPulse avec ses fenêtres d’infos." loading="lazy"><input type="range" min="0" max="100" value="58" aria-label="Comparer l’image de départ et le thème"></div>
+        <h3>Avec une simple image</h3><p>Bouton « Ajouter », choisissez une photo ou un dessin. DragonPulse la met à la taille de l’écran, repère ses lumières et les anime.</p>
+      </div>
+      <div>
+        <div class="discussion" ><small style="color:#8fa6ac">Exemple d’échange</small><p class="moi">Voici le kit DragonPulse. Je voudrais un phare dans la tempête, bleu nuit et orange.</p><p>Très bien. Les fenêtres d’infos plutôt à gauche, à droite, ou des deux côtés ?</p><p class="moi">À droite, avec un cadre en laiton.</p><p>C’est prêt : l’image, le cadre, les couleurs et les animations. Ajoutez ces fichiers dans DragonPulse.</p></div>
+        <h3>Avec ChatGPT ou Claude</h3><p>Bouton « Copier le kit pour IA », collez-le dans la discussion, décrivez votre idée. L’IA prépare l’image, les cadres et les effets ; vous ajoutez le résultat d’un clic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" style="padding-top:1rem">
+    <div class="entete"><h2>19 thèmes, et la suite en ligne</h2><p class="chapeau">Quatre sont dans le logiciel. Les autres se téléchargent depuis ses réglages, bouton « Thèmes en ligne », en quelques secondes. Cliquez pour les voir en grand.</p></div>
+    <div class="galerie" id="galerie"></div>
+  </section>
+
+  <section class="tout">
+    <img src="images/reglages.webp" alt="Les réglages de DragonPulse : aperçu du thème Cœur d’IA, grille des thèmes, intensité, fluidité et options d’affichage." loading="lazy" width="2560" height="1640">
+    <div><h2>Tout se règle au même endroit</h2>
+      <ul class="liste">
+        <li><b>Animations dosables</b>De discrètes à spectaculaires.</li>
+        <li><b>Il suit votre PC</b>Les effets s’intensifient quand il travaille.</li>
+        <li><b>Fluidité au choix</b>15 images par seconde au calme, 24 en charge.</li>
+        <li><b>La bonne puce</b>Chaque écran est dessiné par la puce graphique qui l’alimente.</li>
+        <li><b>Batterie préservée</b>Pause automatique quand vous débranchez.</li>
+        <li><b>Il se surveille</b>Une fenêtre affiche ce qu’il consomme.</li>
+        <li><b>Placement magnétique</b>Les fenêtres s’alignent entre elles.</li>
+        <li><b>Vos thèmes où vous voulez</b>Choisissez leur dossier.</li>
+        <li><b>Discret</b>Une icône près de l’horloge, rien d’autre.</li>
+        <li><b>Plusieurs écrans</b>Un thème et des fenêtres pour chacun.</li>
+        <li><b>Français, anglais, espagnol</b>Il suit la langue de Windows.</li>
+        <li><b>Toujours à jour</b>Il vous prévient quand une nouvelle version sort.</li>
+      </ul></div>
+  </section>
+
+  <section class="bas" id="installer">
+    <div><h2>Prêt en une minute</h2>
+      <ol class="etapes">
+        <li><div><b>Téléchargez</b>Un fichier, <code>DragonPulse.exe</code>, à ranger où vous voulez.</div></li>
+        <li><div><b>Double-cliquez</b>Les réglages s’ouvrent. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même » : le logiciel est encore récent.</div></li>
+        <li><div><b>Choisissez, enregistrez</b>Votre bureau est vivant. L’icône près de l’horloge rouvre les réglages.</div></li>
+      </ol></div>
+    <div><h2>Questions fréquentes</h2>
+      <div class="questions">
+        <details><summary>Ralentit-il mes jeux ?</summary><p>Il s’arrête dès qu’un jeu ou une fenêtre couvre le bureau. Avec plusieurs écrans, ceux qui restent visibles ralentissent pendant le jeu.</p></details>
+        <details><summary>Comment l’enlever ?</summary><p>Clic droit sur l’icône près de l’horloge, « Quitter ». Supprimez ensuite <code>DragonPulse.exe</code> et le dossier <code>%LOCALAPPDATA%\DragonPulse</code>.</p></details>
+        <details><summary>Se lance-t-il avec Windows ?</summary><p>Seulement si vous activez l’option dans les réglages.</p></details>
+        <details><summary>Fonctionne-t-il sur plusieurs écrans ?</summary><p>Oui, à partir de la version 1.1 : chaque écran a son fond, et vous choisissez les fenêtres d’infos à afficher sur chacun. Vous pouvez aussi laisser un écran sans animation. Chaque écran en plus demande 40 à 80 Mo de mémoire.</p></details>
+        <details><summary>Envoie-t-il mes données ?</summary><p>Non. Les mesures restent sur votre PC. Il ne se connecte que pour vérifier s’il existe une nouvelle version, à l’ouverture des réglages, et pour afficher la galerie de thèmes. Rien n’est envoyé sur vous ni sur votre PC.</p></details>
+        <details><summary>Faut-il avoir Fences ?</summary><p>Non. Si vous avez Fences de Stardock ou PecoFence, chacun a son option pour illuminer ses cadres. Elles sont éteintes au départ.</p></details>
+        <details><summary>Comment se met-il à jour ?</summary><p>Quand une nouvelle version existe, les réglages affichent « Mettre à jour ». Un clic suffit : DragonPulse la télécharge, la vérifie et redémarre, sans toucher à vos thèmes ni à vos réglages. Depuis la version 1.0, téléchargez la nouvelle une dernière fois ici.</p></details>
+      </div></div>
+  </section>
+
+  <div class="fin">
+    <img class="fond" src="images/encre-ronin.webp" alt="" loading="lazy">
+    <img class="logo" src="images/logo.png" alt="">
+    <h2>Donnez une âme à votre bureau</h2>
+    <div class="actions"><a class="telecharger" href="DragonPulse.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a></div>
+    <footer><p>© 2026 ASTARHOT. Tous droits réservés. Usage personnel, <a href="LICENCE.txt">conditions d’utilisation</a>.</p><p>Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs. DragonPulse n’est lié à aucun d’eux.</p></footer>
+  </div>
+</main>
+<dialog id="grand"><button aria-label="Fermer">✕</button><img alt=""></dialog>
+
+<script>
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = s => document.querySelector(s);
+
+/* Les vidéos ne tournent que lorsqu'on les voit. */
+const vue = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: o}) => { if (o && !calme) v.play().catch(() => {}); else v.pause(); }), {rootMargin: "200px"});
+document.querySelectorAll("video[autoplay]").forEach(v => { if (calme) v.removeAttribute("autoplay"); vue.observe(v); });
+const film = $("#lefilm");
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !calme && !film.dataset.vu) { film.dataset.vu = 1; film.play().catch(() => {}); } else if (!e.isIntersecting) film.pause(); }, {threshold: .45}).observe(film);
+
+/* ---- essai interactif : coordonnées d'un écran 2560 × 1600, comme dans le logiciel */
+const NOMS = {horloge: "Horloge", processeur: "Processeur", carte_graphique: "Carte graphique", memoire: "Mémoire", temperatures: "Températures", reseau: "Réseau", disques: "Disques", systeme: "Système", moteur: "Consommation du fond"};
+const TAILLES = {horloge: [560,290], processeur: [560,470], carte_graphique: [560,400], memoire: [560,270], temperatures: [560,400], reseau: [560,400], disques: [560,300], systeme: [560,220], moteur: [800,330]};
+const QUATRE = {"coeur-ia": "Cœur d’IA", "encre-ronin": "Encre du rônin", "system-compromised": "System Compromised", "dragon-orage": "Dragon d’orage"};
+const bureau = $("#bureau"), fond = bureau.querySelector("video");
+let theme = "coeur-ia";
+const F = {};
+for (const g in NOMS) {
+  const el = document.createElement("div"); el.className = "fen"; el.innerHTML = `<img alt="Fenêtre ${NOMS[g]}" draggable="false"><i></i>`; bureau.append(el);
+  F[g] = {g, el, x: 60, y: 80, k: 560 / TAILLES[g][0], on: ["horloge","processeur","reseau","carte_graphique","memoire","temperatures"].includes(g)};
+  const b = document.createElement("button"); b.textContent = NOMS[g]; b.onclick = () => { F[g].on = !F[g].on; if (F[g].on) libre(F[g]); pose(); }; $("#bascules").append(b); F[g].b = b;
+}
+const l = f => TAILLES[f.g][0] * f.k, h = f => TAILLES[f.g][1] * f.k;
+function pose() {
+  for (const g in F) { const f = F[g], m = 12 * f.k, p = v => v / 25.6 + "%";
+    f.el.hidden = !f.on; f.b.setAttribute("aria-pressed", f.on);
+    f.el.style.left = p(f.x - m); f.el.style.top = (f.y - m) / 16 + "%"; f.el.style.width = p(l(f) + 2 * m); }
+}
+function habille() { for (const g in F) F[g].el.firstChild.src = `fenetres/${theme}-${g}.webp`; }
+function range(cote) {
+  const vis = Object.values(F).filter(f => f.on), X = {gauche: [60, 646], droite: [1940, 1354], deux: [60, 1940, 646, 1354]}[cote];
+  vis.forEach(f => f.k = 560 / TAILLES[f.g][0]);
+  const total = vis.reduce((s, f) => s + h(f) + 26, 0), max = cote === "deux" ? Math.max(total / 2 + 120, 700) : 1460;
+  let c = 0, y = 80;
+  for (const f of vis) { if (y > 80 && (y + h(f) > 1530 || (c === 0 && y + h(f) / 2 - 80 > max && cote === "deux"))) { c = Math.min(c + 1, X.length - 1); y = 80; } f.x = X[c]; f.y = y; y += h(f) + 26; }
+  pose();
+}
+/* première place libre pour une fenêtre qu'on allume */
+function libre(f) {
+  const autres = Object.values(F).filter(o => o.on && o !== f);
+  for (const x of [60, 1940, 646, 1354]) for (let y = 80; y + h(f) <= 1530; y += 30)
+    if (autres.every(o => x + l(f) + 20 < o.x || o.x + l(o) + 20 < x || y + h(f) + 20 < o.y || o.y + h(o) + 20 < y)) { f.x = x; f.y = y; return; }
+}
+$("#ranger").onclick = e => { const r = e.target.dataset.r; if (r) range(r); };
+for (const t in QUATRE) { const b = document.createElement("button"); b.setAttribute("aria-pressed", t === theme); b.setAttribute("aria-label", QUATRE[t]); b.title = QUATRE[t]; b.innerHTML = `<img src="images/${t}-petit.webp" alt="">`;
+  b.onclick = () => { theme = t; [...$("#choix").children].forEach(c => c.setAttribute("aria-pressed", c === b)); fond.poster = `videos/fond-${t}.webp`; fond.src = `videos/fond-${t}.mp4`; if (!calme) fond.play().catch(() => {}); habille(); }; $("#choix").append(b); }
+const reperes = [];
+const repere = (v, p) => { const d = document.createElement("div"); d.className = "repere"; d.style.cssText = v ? `left:${p / 25.6}%;top:0;bottom:0;width:1.5px` : `top:${p / 16}%;left:0;right:0;height:1.5px`; bureau.append(d); reperes.push(d); };
+const colle = (bords, cibles) => { let m = null; for (const b of bords) for (const c of cibles) { const d = c - b; if (Math.abs(d) < 18 && (!m || Math.abs(d) < Math.abs(m.d))) m = {d, c}; } return m; };
+for (const g in F) {
+  const f = F[g]; let d = null;
+  f.el.onpointerdown = e => { d = {x: e.clientX, y: e.clientY, fx: f.x, fy: f.y, fk: f.k, taille: e.target.tagName === "I"}; f.el.setPointerCapture(e.pointerId); f.el.classList.add("tenue"); };
+  f.el.onpointermove = e => { if (!d) return;
+    const s = 2560 / bureau.clientWidth, dx = (e.clientX - d.x) * s, dy = (e.clientY - d.y) * s;
+    reperes.splice(0).forEach(r => r.remove());
+    const o = Object.values(F).filter(a => a.on && a !== f), vx = [60, 1280, 2500, ...o.flatMap(a => [a.x, a.x + l(a)])], vy = [80, 800, 1520, ...o.flatMap(a => [a.y, a.y + h(a)])];
+    if (d.taille) { f.k = Math.max(320, Math.min(2560 - f.x, TAILLES[g][0] * d.fk + dx)) / TAILLES[g][0]; const m = colle([f.x + l(f)], vx); if (m) { f.k = (m.c - f.x) / TAILLES[g][0]; repere(1, m.c); } }
+    else { f.x = Math.max(0, Math.min(2560 - l(f), d.fx + dx)); f.y = Math.max(0, Math.min(1600 - h(f), d.fy + dy));
+      const mx = colle([f.x, f.x + l(f) / 2, f.x + l(f)], vx), my = colle([f.y, f.y + h(f) / 2, f.y + h(f)], vy);
+      if (mx) { f.x += mx.d; repere(1, mx.c); } if (my) { f.y += my.d; repere(0, my.c); } }
+    pose(); };
+  f.el.onpointerup = f.el.onpointercancel = () => { d = null; f.el.classList.remove("tenue"); reperes.splice(0).forEach(r => r.remove()); };
+}
+habille(); range("deux");
+
+/* ---- deux écrans réglés à part : mêmes images que ci-dessus */
+const HALOS = {"coeur-ia": "rgba(63,224,232,.4)", "encre-ronin": "rgba(214,48,48,.42)", "system-compromised": "rgba(60,220,110,.34)", "dragon-orage": "rgba(70,170,215,.42)"};
+const POSTES = [
+  {nom: "Écran 1", quoi: "votre portable", genre: "portable", H: 1600, theme: "encre-ronin", on: ["horloge", "memoire"]},
+  {nom: "Écran 2", quoi: "votre écran externe", genre: "externe", H: 1440, theme: "coeur-ia", on: ["horloge", "processeur", "carte_graphique", "temperatures"]},
+];
+const SIX = ["horloge", "processeur", "carte_graphique", "memoire", "temperatures", "reseau"];
+for (const p of POSTES) {
+  const d = document.createElement("div"); d.className = "poste";
+  d.innerHTML = `<div class="appareil ${p.genre}"><div class="dalle2" style="aspect-ratio:2560/${p.H}"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+    <div class="regle"><div><h3>${p.nom}<small>${p.quoi}</small></h3><button class="marche" aria-pressed="true">Animer</button></div><div class="choix"></div><div class="puces"></div></div>`;
+  $("#duo").append(d);
+  const dalle = d.querySelector(".dalle2"), v = d.querySelector("video"), regle = d.querySelector(".regle"), marche = d.querySelector(".marche"), images = {};
+  const maj = () => {
+    const vis = SIX.filter(g => p.on.includes(g)), dragon = p.theme === "dragon-orage", y = [70, 70];
+    /* le dragon occupe la gauche : une seule colonne à droite, réduite si elle est longue */
+    const k = dragon ? Math.min(1, (p.H - 110) / vis.reduce((s, g) => s + TAILLES[g][1] + 26, 0)) : 1, X = dragon ? [2500 - 560 * k] : [60, 1940];
+    for (const g of SIX) {
+      const i = images[g], on = vis.includes(g), ht = TAILLES[g][1] * k;
+      i.classList.toggle("non", !on); i.src = `fenetres/${p.theme}-${g}.webp`;
+      if (!on) continue;
+      const c = dragon || y[0] <= y[1] ? 0 : 1;
+      i.style.width = 584 * k / 25.6 + "%"; i.style.left = (X[c] - 12 * k) / 25.6 + "%"; i.style.top = (y[c] - 12 * k) / p.H * 100 + "%"; y[c] += ht + 26 * k;
+    }
+    d.querySelectorAll(".choix button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === p.theme));
+    d.querySelectorAll(".puces button").forEach(b => b.setAttribute("aria-pressed", p.on.includes(b.dataset.g)));
+    dalle.style.setProperty("--halo", p.repos ? "transparent" : HALOS[p.theme]);
+    dalle.classList.toggle("repos", !!p.repos); regle.classList.toggle("eteint", !!p.repos); marche.setAttribute("aria-pressed", !p.repos);
+  };
+  const film2 = () => { v.poster = `videos/fond-${p.theme}.webp`; v.src = `videos/fond-${p.theme}.mp4`; if (!calme && v.dataset.vu) v.play().catch(() => {}); };
+  for (const g of SIX) { const i = images[g] = document.createElement("img"); i.className = "p"; i.alt = ""; i.style.width = 584 / 25.6 + "%"; dalle.append(i);
+    const b = document.createElement("button"); b.textContent = NOMS[g]; b.dataset.g = g; b.onclick = () => { p.on = p.on.includes(g) ? p.on.filter(x => x !== g) : [...p.on, g]; p.repos = false; maj(); }; d.querySelector(".puces").append(b); }
+  for (const t in QUATRE) { const b = document.createElement("button"); b.dataset.t = t; b.title = QUATRE[t]; b.setAttribute("aria-label", `${QUATRE[t]} sur l’${p.nom.toLowerCase()}`); b.innerHTML = `<img src="images/${t}-petit.webp" alt="" loading="lazy">`;
+    b.onclick = () => { p.theme = t; p.repos = false; maj(); film2(); }; d.querySelector(".choix").append(b); }
+  marche.onclick = () => { p.repos = !p.repos; maj(); };
+  maj(); film2();
+  new IntersectionObserver(([e]) => { v.dataset.vu = e.isIntersecting ? 1 : ""; if (e.isIntersecting && !calme) v.play().catch(() => {}); else v.pause(); }, {rootMargin: "200px"}).observe(dalle);
+}
+
+/* ---- deux pulsations à la même échelle : 90 % et 0,5 % d'un cœur */
+const cv = $("#onde"), cx = cv.getContext("2d"); let visible = false, t0 = 0, depart = 0;
+const charge = (x, t) => .9 + .05 * Math.sin(x * 9 * 2.1 + t * 1.6) + .028 * Math.sin(x * 9 * 5.3 + t * 3.6 + 1) + .014 * Math.sin(x * 9 * 11 + t * 7 + 2);
+function dessine(ms) {
+  const L = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(L * r)) { cv.width = L * r; cv.height = H * r; }
+  cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, L, H);
+  const t = ms / 1000, bas = H * .885, A = H * .77, p = calme ? 1 : Math.min(1, (ms - depart) / 1500), m = 1 - Math.pow(1 - p, 3);
+  const courbe = f => { cx.beginPath(); for (let x = 0; x <= L + 6; x += 6) cx.lineTo(x, bas - f(x / L) * A); };
+  const haut = x => charge(x, t) * m; courbe(haut); cx.lineTo(L + 6, bas); cx.lineTo(0, bas); cx.closePath();
+  const g = cx.createLinearGradient(0, bas - A, 0, bas); g.addColorStop(0, "rgba(255,90,78,.6)"); g.addColorStop(.45, "rgba(170,30,42,.24)"); g.addColorStop(1, "rgba(60,10,20,0)"); cx.fillStyle = g; cx.fill();
+  courbe(haut); cx.lineJoin = "round"; cx.shadowColor = "#ff5a4e"; cx.shadowBlur = 26; cx.strokeStyle = "#ffb4ac"; cx.lineWidth = 2; cx.stroke();
+  courbe(x => .005 * (1 + .5 * Math.sin(x * 28 - t * 4))); cx.shadowColor = "#3FE0E8"; cx.shadowBlur = 30; cx.strokeStyle = "#c9fbfd"; cx.lineWidth = 3; cx.stroke(); cx.stroke(); cx.shadowBlur = 0;
+  $("#fois").textContent = Math.max(1, Math.round(180 * m));
+  if (visible && !calme) requestAnimationFrame(dessine);
+}
+new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (v && !visible) { visible = true; if (!depart) depart = performance.now(); requestAnimationFrame(dessine); } visible = v; }, {threshold: .1}).observe(cv);
+addEventListener("resize", () => { if (calme) dessine(0); });
+
+/* ---- anneaux : la part de DragonPulse dans la consommation de l'autre */
+const P = 2 * Math.PI;
+[["8", "fois moins<br>de mémoire", 86 / 667, "86 Mo", "667 Mo"], ["150", "fois plus petit,<br>hors thèmes", 4.2 / 634, "4,2 Mo", "634 Mo"], ["2", "fois moins de<br>carte graphique", .5, "5,5 %", "11 %"]].forEach(([n, t, p, a, b], i) => {
+  const d = document.createElement("div"); d.className = "anneau";
+  d.innerHTML = `<div class="rond"><svg viewBox="-160 -160 320 320" aria-hidden="true"><defs><linearGradient id="a${i}" x1="0" x2="1"><stop stop-color="#ff8478"/><stop offset="1" stop-color="#a92c38"/></linearGradient></defs>
+    <g fill="none" stroke-linecap="round" transform="rotate(-90)"><circle r="146" stroke="#ff5a4e" stroke-width="8" opacity=".35" style="filter:blur(7px)"/><circle r="146" stroke="url(#a${i})" stroke-width="4"/><circle r="128" stroke="#fff" stroke-opacity=".07" stroke-width="4"/>
+    <circle r="128" stroke="#3FE0E8" stroke-width="12" opacity=".6" stroke-dasharray="${p * P * 128} 9999" style="filter:blur(7px)"/><circle r="128" stroke="#7df1f6" stroke-width="6" stroke-dasharray="${p * P * 128} 9999"/></g>
+    <circle cx="${Math.sin(p * P) * 128}" cy="${-Math.cos(p * P) * 128}" r="6" fill="#fff"/></svg><div class="dedans"><strong>${n}</strong><span>${t}</span></div></div><p><b>${a}</b> contre <i>${b}</i></p>`;
+  $("#anneaux").append(d);
+});
+
+const aa = $("#avantapres"); aa.querySelector("input").oninput = e => aa.style.setProperty("--c", e.target.value + "%"); aa.style.setProperty("--c", "58%");
+
+/* ---- galerie */
+const G = [["encre-ronin", "Encre du rônin", 1], ["neon-district", "Neon District"], ["abysses", "Abysses"], ["dragon-orage", "Dragon d’orage"], ["forge-volcan", "Forge du volcan"], ["supercar-minuit", "Supercar de minuit"], ["foret-enchantee", "Forêt enchantée"], ["nuit-cerisiers", "Nuit des cerisiers", 1], ["system-compromised", "System Compromised"], ["cockpit-stellaire", "Cockpit stellaire"], ["melee-nocturne", "Mêlée nocturne"], ["soleil-retro", "Soleil rétro 80"], ["coeur-ia", "Cœur d’IA", 1], ["ruelle-tokyo", "Ruelle de Tokyo"], ["garage-moto", "Garage de minuit"], ["drift-nocturne", "Drift nocturne"], ["genou-a-terre", "Genou à terre"], ["frappe-de-feu", "Frappe de feu"], ["soir-de-neige", "Soir de neige"]];
+const dlg = $("#grand");
+G.forEach(([id, nom, grand]) => { const b = document.createElement("button"); if (grand) b.className = "g"; b.innerHTML = `<img src="images/${id}${grand ? "" : "-petit"}.webp" alt="Thème ${nom}" loading="lazy" width="${grand ? 2560 : 960}" height="${grand ? 1600 : 600}"><span>${nom}</span>`;
+  b.onclick = () => { const i = dlg.querySelector("img"); i.src = `images/${id}.webp`; i.alt = "Thème " + nom; dlg.showModal(); }; $("#galerie").append(b); });
+dlg.onclick = () => dlg.close();
+</script>
+</body>
+</html>

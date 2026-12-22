@@ -1,0 +1,4 @@
+*.exe binary
+*.mp4 binary
+*.webp binary
+* -text
