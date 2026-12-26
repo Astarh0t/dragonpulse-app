@@ -28,6 +28,10 @@ Mesuré les 20 et 21 décembre 2026 sur le même PC, bureau visible en 2560 × 1
 
 Au premier lancement, Windows peut afficher un avertissement car l'éditeur est encore récent : « Informations complémentaires », puis « Exécuter quand même ».
 
+## Le fond et la barre réunis
+
+**[DragonPulse Ryujin](https://astarh0t.github.io/dragonpulse-ryujin/)** réunit le fond et la barre dans un seul logiciel, avec une seule fenêtre de réglages et une seule mise à jour. [Son dépôt](https://github.com/Astarh0t/dragonpulse-ryujin).
+
 ## DragonPulse Barre
 
 Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule, et elle a [son propre dépôt](https://github.com/Astarh0t/dragonpulse-barre). D'un clic, elle se replie en une petite languette et laisse tout l'écran à vos fenêtres.
@@ -50,5 +54,7 @@ Une barre des tâches animée, gratuite et séparée, qui prend le style du thè
 **[Website](https://astarh0t.github.io/dragonpulse-app/)** · **[Download DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)**
 
 **DragonPulse Barre** is a separate free taskbar that matches your DragonPulse theme, folds away in one click, and works on its own too: **[see it](https://astarh0t.github.io/dragonpulse-barre/)**.
+
+**[DragonPulse Ryujin](https://astarh0t.github.io/dragonpulse-ryujin/)** brings the live wallpaper and the taskbar together in one app.
 
 © 2026 ASTARHOT. Tous droits réservés, voir [LICENCE.txt](LICENCE.txt). Ce dépôt contient la page et le logiciel, pas son code source. Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs.
