@@ -36,7 +36,7 @@ Au premier lancement, Windows peut afficher un avertissement car l'éditeur est 
 
 Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule, et elle a [son propre dépôt](https://github.com/Astarh0t/dragonpulse-barre). D'un clic, elle se replie en une petite languette et laisse tout l'écran à vos fenêtres.
 
-**[Voir la barre](https://astarh0t.github.io/dragonpulse-barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (moins de 1 Mo, Windows 10 et 11, rien à installer)
+**[Voir la barre](https://astarh0t.github.io/dragonpulse-barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (1 Mo, Windows 10 et 11, rien à installer)
 
 ## In English
 
