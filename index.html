@@ -58,6 +58,10 @@
   .film { padding-top: 1.5rem; }
   .film .dalle { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--trait), 0 60px 140px -40px rgba(63,224,232,.28); background: #000; aspect-ratio: 16 / 9; max-width: 112rem; margin: 0 auto; }
   .film video { width: 100%; height: 100%; }
+  .film .son { position: absolute; top: clamp(.7rem, 1.6vw, 1.4rem); right: clamp(.7rem, 1.6vw, 1.4rem); display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.25rem; border-radius: 999px; background: rgba(3,9,12,.72); box-shadow: inset 0 0 0 1.5px var(--eclair); font: 600 1.05rem/1 var(--titre); }
+  .film .son:hover { background: var(--eclair); color: #032328; }
+  .film .son[hidden] { display: none; }
+  .film .son svg { width: 1.2rem; }
 
   /* essai interactif */
   .entete { display: flex; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
@@ -240,7 +244,8 @@
 
 <main>
   <section class="film" id="film">
-    <div class="dalle"><video id="lefilm" muted playsinline controls preload="metadata" poster="videos/film.webp"><source src="videos/film.mp4" type="video/mp4"></video></div>
+    <div class="dalle"><video id="lefilm" muted playsinline controls preload="metadata" poster="videos/film.webp"><source src="videos/film.mp4?son" type="video/mp4"></video>
+      <button class="son" id="leson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9a4.2 4.2 0 0 1 0 6M18.8 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>Voir avec le son</button></div>
   </section>
 
   <section id="essai" style="padding-top:1rem">
@@ -358,6 +363,11 @@ const vue = new IntersectionObserver(es => es.forEach(({target: v, isIntersectin
 document.querySelectorAll("video[autoplay]").forEach(v => { if (calme) v.removeAttribute("autoplay"); vue.observe(v); });
 const film = $("#lefilm");
 new IntersectionObserver(([e]) => { if (e.isIntersecting && !calme && !film.dataset.vu) { film.dataset.vu = 1; film.play().catch(() => {}); } else if (!e.isIntersecting) film.pause(); }, {threshold: .45}).observe(film);
+
+/* Les navigateurs n'autorisent le son qu'après un clic : on repart alors du début. */
+const son = $("#leson");
+son.onclick = () => { film.dataset.vu = 1; film.currentTime = 0; film.muted = false; film.play().catch(() => {}); film.focus(); };
+film.addEventListener("volumechange", () => son.hidden = !film.muted && film.volume > 0);
 
 /* ---- essai interactif : coordonnées d'un écran 2560 × 1600, comme dans le logiciel */
 const NOMS = {horloge: "Horloge", processeur: "Processeur", carte_graphique: "Carte graphique", memoire: "Mémoire", temperatures: "Températures", reseau: "Réseau", disques: "Disques", systeme: "Système", moteur: "Consommation du fond"};
