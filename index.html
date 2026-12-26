@@ -121,7 +121,7 @@
 
   /* pleine largeur : une image, un texte posé dessus */
   .pleine { position: relative; padding: 0; isolation: isolate; overflow: clip; }
-  .pleine video { width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; }
+  .pleine > a { display: block; } .pleine img, .pleine video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; }
   .pleine .texte { position: absolute; left: 0; right: 0; bottom: 0; padding: 9rem var(--bord) clamp(2rem, 4vw, 4rem); background: linear-gradient(0deg, rgba(2,7,10,.96) 12%, rgba(2,7,10,.72) 48%, transparent); display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 4rem; flex-wrap: wrap; }
   .pleine .chapeau { margin: 0; flex: 0 1 34rem; }
 
@@ -220,7 +220,7 @@
     .anneau .dedans span { font-size: 1.1rem; }
     .onde { height: 30rem; } .onde .grand { flex-direction: column; gap: .4rem; top: 26%; }
     .pleine .texte { position: static; padding: 1.5rem var(--bord) 2.5rem; background: none; }
-    .pleine video { aspect-ratio: 4 / 3; }
+    .pleine img, .pleine video { aspect-ratio: 4 / 3; }
     .film .dalle { border-radius: 10px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
@@ -270,6 +270,11 @@
   <section class="pleine">
     <video autoplay muted loop playsinline preload="none" poster="videos/fences.webp"><source src="videos/fences.mp4" type="video/mp4"></video>
     <div class="texte"><h2>Fences ou PecoFence ?<br>Vos cadres s’illuminent.</h2><p class="chapeau">Activez l’option, et DragonPulse entoure vos cadres d’une lumière aux couleurs du thème. Trois styles au choix : néon animé, trait fin ou simple lueur. Il ne touche ni à vos icônes, ni à vos réglages.</p></div>
+  </section>
+
+  <section class="pleine" id="barre">
+    <a href="barre/" tabindex="-1" aria-hidden="true"><img src="barre/images/deux.webp" width="2560" height="1440" loading="lazy" alt=""></a>
+    <div class="texte"><h2>La barre des tâches<br>s’accorde à votre fond</h2><div style="flex:0 1 34rem"><p class="chapeau">DragonPulse Barre est un second logiciel, gratuit et séparé. Elle reconnaît le thème affiché et en prend le cadre, les couleurs et la police.</p><div class="actions" style="margin-top:1.4rem"><a class="telecharger" href="barre/">Découvrir la barre</a></div></div></div>
   </section>
 
   <section class="compare" id="leger">

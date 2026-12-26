@@ -28,6 +28,12 @@ Mesuré les 20 et 21 décembre 2026 sur le même PC, bureau visible en 2560 × 1
 
 Au premier lancement, Windows peut afficher un avertissement car l'éditeur est encore récent : « Informations complémentaires », puis « Exécuter quand même ».
 
+## DragonPulse Barre
+
+Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule.
+
+**[Voir la barre](https://astarh0t.github.io/dragonpulse-app/barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.1/DragonPulseBarre.exe)** (moins de 1 Mo, Windows 10 et 11, rien à installer)
+
 ## In English
 
 **DragonPulse is an ultra-light live wallpaper for Windows 10 and 11** that shows your PC stats on the desktop in real time: CPU, GPU, RAM, temperatures, network and drives. One portable file, no account, no ads, no music.
@@ -42,5 +48,7 @@ Au premier lancement, Windows peut afficher un avertissement car l'éditeur est 
 - Pauses when a window or a game covers the desktop
 
 **[Website](https://astarh0t.github.io/dragonpulse-app/)** · **[Download DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)**
+
+**DragonPulse Barre** is a separate free taskbar that matches your DragonPulse theme, and works on its own too: **[see it](https://astarh0t.github.io/dragonpulse-app/barre/)**.
 
 © 2026 ASTARHOT. Tous droits réservés, voir [LICENCE.txt](LICENCE.txt). Ce dépôt contient la page et le logiciel, pas son code source. Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs.

@@ -103,7 +103,7 @@
   .moitie h3 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); } .moitie p { color: #d5e2e5; margin-top: .6rem; max-width: 30rem; }
   .moitie .bouton { align-self: flex-start; }
   .ensemble { font: 600 clamp(1.3rem, 2.2vw, 2rem)/1.25 var(--titre); margin-top: 1.8rem; text-wrap: balance; }
-  footer { padding: 1rem var(--bord) 9.5rem; color: #8fa6ac; font-size: .95rem; display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; } footer b { color: var(--eclair); font-weight: 600; }
+  footer { padding: 1rem var(--bord) 9.5rem; color: #8fa6ac; font-size: .95rem; display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; } footer b { color: var(--eclair); font-weight: 600; } footer a { color: inherit; }
 
   @media (max-width: 62rem) { .duo, .duo.inverse { grid-template-columns: 1fr; } .faits { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 46rem) {
@@ -134,7 +134,7 @@
         <div id="parts" role="group" aria-label="Une ou deux barres"><button data-v="une">En une</button><button data-v="deux">En deux</button></div>
       </div>
     </div>
-    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.0/DragonPulseBarre.exe">Télécharger pour Windows</a>
+    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.1/DragonPulseBarre.exe">Télécharger pour Windows</a>
   </div>
 </section>
 
@@ -194,16 +194,22 @@
   <h2>Deux logiciels. Un seul style.</h2>
   <div class="paire">
     <div class="moitie" style="--i:url(images/encre-ronin.webp)"><h3>DragonPulse</h3><p>Le fond d’écran vivant, avec les mesures de votre PC et ses thèmes. Il fonctionne sans la barre.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-app/">Voir DragonPulse</a></div>
-    <div class="moitie" style="--i:url(images/dragon-orage.webp)"><h3>DragonPulse Barre</h3><p>La barre des tâches, avec ses quatre verres. Elle fonctionne sans le fond d’écran.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.0/DragonPulseBarre.exe">Télécharger la barre</a></div>
+    <div class="moitie" style="--i:url(images/dragon-orage.webp)"><h3>DragonPulse Barre</h3><p>La barre des tâches, avec ses quatre verres. Elle fonctionne sans le fond d’écran.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.1/DragonPulseBarre.exe">Télécharger la barre</a></div>
   </div>
   <p class="ensemble">Prenez les deux : changez de thème dans DragonPulse, la barre change d’habit avec lui.</p>
+  <p class="note">Quand une nouvelle version existe, les réglages affichent « Mettre à jour » : un clic suffit, vos raccourcis et vos choix sont gardés.</p>
   <p class="note">Windows 10 et 11. Un seul fichier de moins de 1 Mo, rien à installer : ouvrez-le, puis choisissez « Ajoutée » ou « Remplace ». « Éteinte » rend sa barre à Windows. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même » : le logiciel est encore récent.</p>
 </div></section>
 </main>
-<footer><span>DragonPulse Barre by <b>ASTARHOT</b></span><span>Windows, Microsoft Edge, Paint et Microsoft Store sont des marques de Microsoft. Logiciel indépendant, sans lien avec Microsoft.</span></footer>
+<footer><span>DragonPulse Barre by <b>ASTARHOT</b><span id="compte"></span></span><span><a href="../">DragonPulse, le fond d’écran</a> &nbsp; <a href="../confidentialite.html#barre">Confidentialité</a> &nbsp; <a href="../LICENCE.txt">Conditions d’utilisation</a></span><span>Windows, Microsoft Edge, Paint et Microsoft Store sont des marques de Microsoft. Logiciel indépendant, sans lien avec Microsoft.</span></footer>
 
 <script src="barre.js"></script>
 <script>
+// téléchargements comptés par GitHub, toutes versions réunies ; rien ne s'affiche s'il ne répond pas
+fetch('https://api.github.com/repos/Astarh0t/dragonpulse-app/releases').then((r) => r.json()).then((v) => {
+  const n = v.flatMap((x) => x.assets).filter((a) => a.name === 'DragonPulseBarre.exe').reduce((t, a) => t + a.download_count, 0);
+  if (n > 9) document.getElementById('compte').textContent = `, ${n.toLocaleString('fr')} téléchargements`;
+}).catch(() => {});
 const $ = (s) => document.querySelector(s), corps = document.body;
 const VERRES = {
   'verre-glace': 'radial-gradient(50% 120% at 14% 115%, #e9f7ff, transparent 70%), radial-gradient(60% 130% at 52% -30%, #1f8fd0, transparent 70%), radial-gradient(45% 110% at 86% 110%, #7fd2f2, transparent 68%), linear-gradient(100deg, #052338, #0d5c8d 60%, #063050)',

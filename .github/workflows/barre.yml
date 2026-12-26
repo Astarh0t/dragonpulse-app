@@ -4,7 +4,7 @@ name: Barre
 on:
   push:
     branches: [main]
-    paths: [barre/version.txt]
+    paths: [barre/version.txt, .github/workflows/barre.yml]
 permissions:
   contents: write
 jobs:
@@ -16,6 +16,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(tr -d '\r\n ' < barre/version.txt)
+          # le fichier doit être exactement celui annoncé aux mises à jour
+          test "$(sha256sum barre/DragonPulseBarre.exe | cut -d" " -f1)" = "$(sed -n 3p barre/maj.txt | tr -d "\r\n ")"
           if gh release view "barre-v$v" > /dev/null 2>&1; then echo "barre-v$v existe déjà"; exit 0; fi
           gh release create "barre-v$v" barre/DragonPulseBarre.exe --latest=false --target "$GITHUB_SHA" --title "DragonPulse Barre $v" --notes "Barre des tâches animée pour Windows 10 et 11, avec ou sans DragonPulse. Un seul fichier, rien à installer : téléchargez **DragonPulseBarre.exe** ci-dessous.
 
