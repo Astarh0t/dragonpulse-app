@@ -15,5 +15,6 @@ Sans l'accord écrit d'ASTARHOT, vous ne pouvez pas :
 - modifier le logiciel ou en tirer un autre produit, sauf dans les cas permis par la loi.
 
 Certains composants libres inclus dans le logiciel restent soumis à leur propre licence.
+Police « Chakra Petch » : © 2018 The Chakra Petch Project Authors, licence libre SIL Open Font License 1.1 (https://openfontlicense.org).
 
 Le logiciel est fourni « en l'état », sans garantie, dans les limites permises par la loi.

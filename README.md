@@ -6,7 +6,7 @@
 
 Le fond d'écran vivant que votre PC ne sent pas. Il affiche en direct l'état de votre PC (processeur, carte graphique, mémoire, températures, réseau) pour **0,5 % d'un cœur de processeur**, fond seul.
 
-**[Voir la présentation](https://astarh0t.github.io/dragonpulse-app/)** · **[Télécharger DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)** (11,8 Mo, Windows 10 et 11, rien à installer)
+**[Voir la présentation](https://astarh0t.github.io/dragonpulse-app/)** · **[Télécharger DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)** (11,9 Mo, Windows 10 et 11, rien à installer)
 
 | Face à Lively | DragonPulse | Lively | |
 |---|---|---|---|
