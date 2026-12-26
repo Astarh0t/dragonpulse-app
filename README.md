@@ -30,9 +30,9 @@ Au premier lancement, Windows peut afficher un avertissement car l'éditeur est 
 
 ## DragonPulse Barre
 
-Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule. D'un clic, elle se replie en une petite languette et laisse tout l'écran à vos fenêtres.
+Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule, et elle a [son propre dépôt](https://github.com/Astarh0t/dragonpulse-barre). D'un clic, elle se replie en une petite languette et laisse tout l'écran à vos fenêtres.
 
-**[Voir la barre](https://astarh0t.github.io/dragonpulse-app/barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.2/DragonPulseBarre.exe)** (moins de 1 Mo, Windows 10 et 11, rien à installer)
+**[Voir la barre](https://astarh0t.github.io/dragonpulse-barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (moins de 1 Mo, Windows 10 et 11, rien à installer)
 
 ## In English
 
@@ -49,6 +49,6 @@ Une barre des tâches animée, gratuite et séparée, qui prend le style du thè
 
 **[Website](https://astarh0t.github.io/dragonpulse-app/)** · **[Download DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)**
 
-**DragonPulse Barre** is a separate free taskbar that matches your DragonPulse theme, folds away in one click, and works on its own too: **[see it](https://astarh0t.github.io/dragonpulse-app/barre/)**.
+**DragonPulse Barre** is a separate free taskbar that matches your DragonPulse theme, folds away in one click, and works on its own too: **[see it](https://astarh0t.github.io/dragonpulse-barre/)**.
 
 © 2026 ASTARHOT. Tous droits réservés, voir [LICENCE.txt](LICENCE.txt). Ce dépôt contient la page et le logiciel, pas son code source. Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs.
