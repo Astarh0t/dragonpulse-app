@@ -2,9 +2,11 @@
 
 # DragonPulse by ASTARHOT
 
+[![Téléchargements](https://img.shields.io/github/downloads/Astarh0t/dragonpulse-app/total?label=t%C3%A9l%C3%A9chargements&color=3fe0e8)](https://github.com/Astarh0t/dragonpulse-app/releases)
+
 Le fond d'écran vivant que votre PC ne sent pas. Il affiche en direct l'état de votre PC (processeur, carte graphique, mémoire, températures, réseau) pour **0,5 % d'un cœur de processeur**, fond seul.
 
-**[Voir la présentation](https://astarh0t.github.io/dragonpulse-app/)** · **[Télécharger DragonPulse.exe](https://astarh0t.github.io/dragonpulse-app/DragonPulse.exe)** (11,8 Mo, Windows 10 et 11, rien à installer)
+**[Voir la présentation](https://astarh0t.github.io/dragonpulse-app/)** · **[Télécharger DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)** (11,8 Mo, Windows 10 et 11, rien à installer)
 
 | Face à Lively | DragonPulse | Lively | |
 |---|---|---|---|
@@ -39,6 +41,6 @@ Au premier lancement, Windows peut afficher un avertissement car l'éditeur est 
 - **In English, French and Spanish**, following your Windows language
 - Pauses when a window or a game covers the desktop
 
-**[Website](https://astarh0t.github.io/dragonpulse-app/)** · **[Download DragonPulse.exe](https://astarh0t.github.io/dragonpulse-app/DragonPulse.exe)**
+**[Website](https://astarh0t.github.io/dragonpulse-app/)** · **[Download DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)**
 
 © 2026 ASTARHOT. Tous droits réservés, voir [LICENCE.txt](LICENCE.txt). Ce dépôt contient la page et le logiciel, pas son code source. Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs.

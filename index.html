@@ -235,10 +235,10 @@
     <h1>DragonPulse</h1>
     <p>Le fond d’écran vivant<br>que votre PC ne sent pas.</p>
     <div class="actions">
-      <a class="telecharger" href="DragonPulse.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a>
+      <a class="telecharger" href="https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a>
       <a class="voir" href="#film"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Voir le film</a>
     </div>
-    <p class="precision">Un seul fichier de 11,8 Mo, rien à installer. Windows 10 et 11.</p>
+    <p class="precision">Un seul fichier de 11,8 Mo, rien à installer. Windows 10 et 11.<span id="compte"></span></p>
   </div>
 </header>
 
@@ -349,13 +349,18 @@
     <img class="fond" src="images/encre-ronin.webp" alt="" loading="lazy">
     <img class="logo" src="images/logo.png" alt="">
     <h2>Donnez une âme à votre bureau</h2>
-    <div class="actions"><a class="telecharger" href="DragonPulse.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a></div>
+    <div class="actions"><a class="telecharger" href="https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Télécharger pour Windows</a></div>
     <footer><p>© 2026 ASTARHOT. Tous droits réservés. Usage personnel, <a href="LICENCE.txt">conditions d’utilisation</a>.</p><p>Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs. DragonPulse n’est lié à aucun d’eux.</p></footer>
   </div>
 </main>
 <dialog id="grand"><button aria-label="Fermer">✕</button><img alt=""></dialog>
 
 <script>
+// téléchargements comptés par GitHub, toutes versions réunies ; rien ne s'affiche si GitHub ne répond pas
+fetch("https://api.github.com/repos/Astarh0t/dragonpulse-app/releases").then(r => r.json()).then(v => {
+  const n = v.flatMap(x => x.assets).filter(a => a.name === "DragonPulse.exe").reduce((t, a) => t + a.download_count, 0);
+  if (n > 0) document.getElementById("compte").textContent = ` ${n.toLocaleString("fr")} téléchargement${n > 1 ? "s" : ""}.`;
+}).catch(() => {});
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = s => document.querySelector(s);
 
 /* Les vidéos ne tournent que lorsqu'on les voit. */
