@@ -134,7 +134,7 @@
         <div id="parts" role="group" aria-label="Une ou deux barres"><button data-v="une">En une</button><button data-v="deux">En deux</button></div>
       </div>
     </div>
-    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.1/DragonPulseBarre.exe">Télécharger pour Windows</a>
+    <a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.2/DragonPulseBarre.exe">Télécharger pour Windows</a>
   </div>
 </section>
 
@@ -165,6 +165,7 @@
   <ul class="faits">
     <li><h3>Elle remplace, ou elle s’ajoute</h3><p>À la place de la barre de Windows, ou en plus. Un réglage suffit pour revenir en arrière.</p></li>
     <li><h3>Vos fenêtres se rangent</h3><p>Elles s’arrêtent au bord de la barre et se recalent quand vous la déplacez.</p></li>
+    <li><h3>Un clic, et elle s’efface</h3><p>La petite flèche la replie en languette : vos fenêtres prennent tout l’écran. Un clic sur la languette la ramène. Essayez sur cette page.</p></li>
     <li><h3>La recherche est là</h3><p>Un champ, une simple loupe, ou rien.</p></li>
     <li><h3>Vos fenêtres ouvertes</h3><p>Des points sous chaque icône, et un aperçu au passage de la souris.</p></li>
     <li><h3>Les petites icônes de Windows</h3><p>Une flèche ouvre celles que Windows garde cachées, juste à côté de la barre.</p></li>
@@ -194,7 +195,7 @@
   <h2>Deux logiciels. Un seul style.</h2>
   <div class="paire">
     <div class="moitie" style="--i:url(images/encre-ronin.webp)"><h3>DragonPulse</h3><p>Le fond d’écran vivant, avec les mesures de votre PC et ses thèmes. Il fonctionne sans la barre.</p><a class="bouton" href="https://astarh0t.github.io/dragonpulse-app/">Voir DragonPulse</a></div>
-    <div class="moitie" style="--i:url(images/dragon-orage.webp)"><h3>DragonPulse Barre</h3><p>La barre des tâches, avec ses quatre verres. Elle fonctionne sans le fond d’écran.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.1/DragonPulseBarre.exe">Télécharger la barre</a></div>
+    <div class="moitie" style="--i:url(images/dragon-orage.webp)"><h3>DragonPulse Barre</h3><p>La barre des tâches, avec ses quatre verres. Elle fonctionne sans le fond d’écran.</p><a class="bouton" href="https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.2/DragonPulseBarre.exe">Télécharger la barre</a></div>
   </div>
   <p class="ensemble">Prenez les deux : changez de thème dans DragonPulse, la barre change d’habit avec lui.</p>
   <p class="note">Quand une nouvelle version existe, les réglages affichent « Mettre à jour » : un clic suffit, vos raccourcis et vos choix sont gardés.</p>
@@ -217,7 +218,7 @@ const VERRES = {
   'verre-sombre': 'radial-gradient(45% 110% at 10% 110%, #ffcf5a, transparent 68%), radial-gradient(60% 130% at 55% 20%, #ff6a2b, transparent 70%), radial-gradient(45% 110% at 90% 120%, #8c1f3f, transparent 70%), linear-gradient(100deg, #e0862f, #b8361f 58%, #3c0f25)',
   'verre-aurore': 'radial-gradient(50% 100% at 20% 10%, #22d3a6, transparent 70%), radial-gradient(60% 110% at 58% 110%, #8f5bff, transparent 70%), radial-gradient(45% 110% at 88% 0%, #2de0c0, transparent 70%), linear-gradient(100deg, #04261f, #1b1a57 55%, #0b3a3a)'};
 const fondDe = (id) => VERRES[id] ?? `url(images/${id}.webp)`, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const etat = {habit: 'coeur-ia', place: 'bas', deux: false, montre: 'choix'};
+const etat = {habit: 'coeur-ia', place: 'bas', deux: false, montre: 'choix', pliees: [false, false]};
 let barres = [];
 
 /* la barre de la page, en une ou deux parties */
@@ -226,10 +227,10 @@ function pose() {
   const b = etat.place, vert = b === 'gauche' || b === 'droite', el = $('#barres'), petit = etroit(); el.textContent = ''; corps.classList.toggle('cotes', vert);
   // sur téléphone, les deux moitiés ne tiennent pas côte à côte : la barre se sépare toujours
   const autre = {bas: 'haut', haut: 'bas', gauche: 'haut', droite: 'haut'}[b], liste = etat.deux ? [[b, 'raccourcis'], [autre, 'infos']] : [[b, petit ? 'raccourcis' : 'tout']];
-  barres = liste.map(([bord, part]) => {
+  barres = liste.map(([bord, part], n) => {
     const c = document.createElement('canvas'), v = bord === 'gauche' || bord === 'droite', t = petit ? 30 : v ? Math.min(44, innerHeight / 21) : Math.min(46, innerWidth / 27); c.className = bord;
     Object.assign(c.style, v ? {width: '290px', height: innerHeight + 'px'} : {width: document.documentElement.clientWidth + 'px', height: '150px'}); el.append(c);
-    return new Barre(c, {habit: habitVu(), bord, part, taille: t, opacite: .93, champ: !petit, marge: petit ? 5 : 8, zoom: petit ? .35 : .55});
+    const barre = new Barre(c, {habit: habitVu(), bord, part, taille: t, opacite: .93, champ: !petit, marge: petit ? 5 : 8, zoom: petit ? .35 : .55}); barre.pliee = etat.pliees[n]; barre.plie = +barre.pliee; return barre;
   });
 }
 const habitVu = () => etat.montre === 'choix' || etat.montre === 'cachee' ? etat.habit : etat.montre;
@@ -265,6 +266,7 @@ document.documentElement.addEventListener('pointerleave', () => barres.forEach((
 addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(() => barres.forEach((b) => b.bouge(null)), 1100); });
 addEventListener('click', (e) => {
   if (!e.detail || corps.classList.contains('cachee')) return; const x = vise(e); if (!x) return; e.preventDefault(); e.stopPropagation();
+  if (x.g === 'pli') { const b = barres.find((b) => b.sur) ?? barres.find((b) => b.dedans); const part = barres.indexOf(b); b.replie(); etat.pliees[part] = b.pliee; return; }
   if (x.g === 'app' || x.g === 'dem') barres.forEach((b) => b.lance(x.nom)); if (x.g === 'dem' || x.g === 'reg') scrollTo({top: 0});
 }, true);
 

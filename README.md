@@ -23,16 +23,16 @@ Mesuré les 20 et 21 décembre 2026 sur le même PC, bureau visible en 2560 × 1
 - Plusieurs écrans : un thème et des fenêtres d'informations pour chacun
 - En français, en anglais et en espagnol, selon la langue de Windows
 - Mise à jour en un clic depuis les réglages
-- Contours lumineux pour Stardock Fences ou PecoFence, chacun avec son option
+- Contours lumineux pour Stardock Fences ou PecoFence, chacun avec son option ; vos fenêtres d'informations se rangent autour de vos cadres
 - Vos propres thèmes, à partir d'une image ou avec une IA
 
 Au premier lancement, Windows peut afficher un avertissement car l'éditeur est encore récent : « Informations complémentaires », puis « Exécuter quand même ».
 
 ## DragonPulse Barre
 
-Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule.
+Une barre des tâches animée, gratuite et séparée, qui prend le style du thème affiché par DragonPulse. Elle marche aussi toute seule. D'un clic, elle se replie en une petite languette et laisse tout l'écran à vos fenêtres.
 
-**[Voir la barre](https://astarh0t.github.io/dragonpulse-app/barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.1/DragonPulseBarre.exe)** (moins de 1 Mo, Windows 10 et 11, rien à installer)
+**[Voir la barre](https://astarh0t.github.io/dragonpulse-app/barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-app/releases/download/barre-v1.0.2/DragonPulseBarre.exe)** (moins de 1 Mo, Windows 10 et 11, rien à installer)
 
 ## In English
 
@@ -42,13 +42,13 @@ Une barre des tâches animée, gratuite et séparée, qui prend le style du thè
 - **Animated wallpapers**: 4 themes included, 15 more to download, or make your own from a single image
 - **System monitor widgets** you place and resize with the mouse
 - **Multi-monitor**: a different wallpaper and different widgets on each screen
-- **Works with Stardock Fences and PecoFence**: optional glowing outlines around your desktop fences
+- **Works with Stardock Fences and PecoFence**: optional glowing outlines around your desktop fences, and widgets that arrange themselves around them
 - **An alternative to Lively Wallpaper** when you want a live wallpaper with low CPU and RAM usage (figures above)
 - **In English, French and Spanish**, following your Windows language
 - Pauses when a window or a game covers the desktop
 
 **[Website](https://astarh0t.github.io/dragonpulse-app/)** · **[Download DragonPulse.exe](https://github.com/Astarh0t/dragonpulse-app/releases/latest/download/DragonPulse.exe)**
 
-**DragonPulse Barre** is a separate free taskbar that matches your DragonPulse theme, and works on its own too: **[see it](https://astarh0t.github.io/dragonpulse-app/barre/)**.
+**DragonPulse Barre** is a separate free taskbar that matches your DragonPulse theme, folds away in one click, and works on its own too: **[see it](https://astarh0t.github.io/dragonpulse-app/barre/)**.
 
 © 2026 ASTARHOT. Tous droits réservés, voir [LICENCE.txt](LICENCE.txt). Ce dépôt contient la page et le logiciel, pas son code source. Fences est une marque de Stardock. PecoFence et Lively Wallpaper appartiennent à leurs auteurs.
