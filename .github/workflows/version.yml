@@ -1,0 +1,25 @@
+# À chaque nouveau numéro dans version.txt : dépose DragonPulse.exe dans « Releases », où GitHub compte les téléchargements.
+name: Version
+on:
+  push:
+    branches: [main]
+    paths: [version.txt, .github/workflows/version.yml]
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(tr -d '\r\n ' < version.txt)
+          # le fichier doit être exactement celui annoncé aux mises à jour
+          test "$(sha256sum DragonPulse.exe | cut -d' ' -f1)" = "$(sed -n 3p maj.txt | tr -d '\r\n ')"
+          if gh release view "v$v" > /dev/null 2>&1; then echo "v$v existe déjà"; exit 0; fi
+          gh release create "v$v" DragonPulse.exe --target "$GITHUB_SHA" --title "DragonPulse $v" --notes "Fond d'écran animé avec les informations de votre PC en direct, pour Windows 10 et 11. Un seul fichier, rien à installer : téléchargez **DragonPulse.exe** ci-dessous.
+
+          *Live wallpaper with real-time PC stats for Windows 10 and 11. One portable file: download **DragonPulse.exe** below.*
+
+          SHA-256 : \`$(sha256sum DragonPulse.exe | cut -d' ' -f1)\`"
